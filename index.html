@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATA ATAW — Story 24h, Feed, Reels & Menu ☰</title>
+<style>
+:root{
+  --bg:#0b0e14;
+  --surface:rgba(21,26,38,0.88);
+  --surface-2:rgba(33,40,58,0.92);
+  --border:rgba(255,255,255,0.11);
+  --accent:#ffd000;
+  --accent-2:#ff7b00;
+  --fb:#1877f2;
+  --ig:#e1306c;
+  --cyan:#00e5ff;
+  --emerald:#00e68a;
+  --rose:#ff3b6b;
+  --text:#f4f6fb;
+  --muted:#9aa3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{
+  background:
+    radial-gradient(circle at 10% 6%,rgba(225,48,108,0.14),transparent 38%),
+    radial-gradient(circle at 90% 12%,rgba(255,208,0,0.13),transparent 42%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:96px;
+}
+.top{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(13,17,27,0.9);
+  border-bottom:1px solid var(--border);
+  padding:11px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.brand{
+  font-size:18px;font-weight:900;letter-spacing:0.7px;
+  background:linear-gradient(90deg,#ffffff 10%,var(--accent) 65%,var(--accent-2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.top-right{display:flex;align-items:center;gap:8px}
+.search-icon-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--text);font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.search-icon-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#090b10;border-color:transparent;
+}
+.pill{
+  background:rgba(255,208,0,0.14);border:1px solid rgba(255,208,0,0.4);
+  color:var(--accent);padding:6px 11px;border-radius:999px;
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.card{
+  background:var(--surface);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:20px;padding:14px;margin-bottom:12px;
+  box-shadow:0 10px 26px rgba(0,0,0,0.32);
+}
+.title{
+  font-size:12px;font-weight:800;color:var(--accent);
+  text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;
+}
+.sub{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* Login Screen with Animated Panda Holding Malagasy Flag */
+.panda-banner{
+  position:relative;
+  width:100%;
+  max-width:340px;
+  height:210px;
+  margin:0 auto 12px;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,208,0,0.14),transparent 62%),
+    linear-gradient(160deg,#0c1322 0%,#121a2d 60%,#090d16 100%);
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 12px 30px rgba(0,0,0,0.45);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 12px 11px;
+}
+.panda-anim{
+  width:210px;
+  height:150px;
+  animation:pandaBounce 2.8s ease-in-out infinite;
+  transform-origin:center bottom;
+}
+@keyframes pandaBounce{
+  0%,100%{transform:translateY(0px) rotate(-1deg);}
+  50%{transform:translateY(-6px) rotate(1.2deg);}
+}
+.flag-wave{
+  transform-box:fill-box;
+  transform-origin:left center;
+  animation:flagFlutter 1.4s ease-in-out infinite;
+}
+@keyframes flagFlutter{
+  0%,100%{transform:skewY(-2deg) scaleX(1);}
+  50%{transform:skewY(3deg) scaleX(1.03);}
+}
+.panda-brand{
+  font-size:20px;font-weight:900;letter-spacing:1.2px;
+  background:linear-gradient(90deg,#ffffff 8%,var(--accent) 60%,var(--accent-2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.auth-tab{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
+  padding:10px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;
+}
+.auth-tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#090b10;border-color:transparent;
+}
+
+.preview{width:100%;max-height:290px;object-fit:cover;border-radius:14px;display:none;margin-top:8px}
+input,select,textarea{
+  width:100%;background:rgba(8,10,16,0.78);border:1px solid var(--border);
+  color:var(--text);padding:11px 13px;border-radius:14px;font-size:13.5px;
+  outline:none;margin-bottom:8px;resize:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--fb)}
+.btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#090b10;border:none;padding:10px 14px;border-radius:13px;
+  font-weight:900;font-size:12.5px;cursor:pointer;transition:transform .12s ease;
+}
+.btn:active{transform:scale(0.97)}
+.btn.fb{background:linear-gradient(135deg,#1877f2,#0d5bd7);color:#fff}
+.btn.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff}
+.btn.cyan{background:linear-gradient(135deg,#00e5ff,#0088ff);color:#051018}
+.btn.green{background:linear-gradient(135deg,#00e68a,#00b36b);color:#05140e}
+.btn.red{background:linear-gradient(135deg,#ff3b6b,#c81948);color:#fff}
+.btn.dark{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* Top Quick Bar: Reels & Messages on top */
+.top-quick-bar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+.quick-pill-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:16px;
+  font-size:12.5px;
+  font-weight:900;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.28);
+  transition:transform .12s ease, border-color .15s ease;
+}
+.quick-pill-btn:active{transform:scale(0.97)}
+.quick-pill-btn.reels-btn{
+  border-color:rgba(225,48,108,0.45);
+  background:linear-gradient(135deg,rgba(225,48,108,0.18),rgba(255,123,0,0.14));
+}
+.quick-pill-btn.msg-btn{
+  border-color:rgba(0,229,255,0.42);
+  background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(24,119,242,0.16));
+}
+
+/* Stories Bar & Viewer Modal */
+.story-bar{
+  display:flex;gap:10px;overflow-x:auto;padding:10px 12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;margin-bottom:12px;scrollbar-width:none;
+}
+.story-bar::-webkit-scrollbar{display:none}
+.story-item{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  min-width:64px;cursor:pointer;background:transparent;border:none;color:var(--text);
+}
+.story-ring{
+  width:56px;height:56px;border-radius:50%;padding:2.5px;
+  background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+  display:flex;align-items:center;justify-content:center;
+}
+.story-ring.add-ring{
+  background:var(--surface-2);border:1.5px dashed var(--accent);
+}
+.story-inner{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:#121722;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;color:var(--accent);
+}
+.story-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.story-name{
+  font-size:11px;font-weight:700;max-width:66px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.story-modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:rgba(5,7,12,0.92);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.story-modal.open{display:flex}
+.story-box{
+  width:100%;max-width:420px;background:var(--surface);
+  border:1px solid var(--border);border-radius:22px;padding:16px;
+}
+.story-media{
+  width:100%;max-height:320px;object-fit:cover;
+  border-radius:16px;margin:10px 0;
+}
+
+/* Search Drawer & Filter Chips */
+.search-drawer{display:none;margin-bottom:12px}
+.search-drawer.open{display:block}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip-btn{
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--border);
+  padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.chip-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#090b10;border-color:transparent;
+}
+
+/* Facebook-like Post Card + Three Dots Menu */
+.post-card{
+  position:relative;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:14px;margin-bottom:12px;
+}
+.post-card.pinned{border-color:rgba(255,208,0,0.45)}
+.post-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px}
+.post-who{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+.post-meta{font-size:11px;color:var(--muted)}
+.pin-tag{
+  display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent);
+  background:rgba(255,208,0,0.12);border:1px solid rgba(255,208,0,0.35);
+  padding:2px 8px;border-radius:999px;margin-bottom:6px;
+}
+.menu-wrap{position:relative}
+.dots-btn{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+  width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:900;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dots-btn:hover{background:rgba(255,255,255,0.12)}
+.post-menu{
+  position:absolute;right:0;top:40px;z-index:20;min-width:176px;
+  background:#141925;border:1px solid rgba(255,255,255,0.16);
+  border-radius:14px;padding:6px;box-shadow:0 14px 28px rgba(0,0,0,0.55);
+}
+.menu-item{
+  width:100%;background:transparent;border:none;color:var(--text);
+  text-align:left;padding:9px 11px;border-radius:10px;font-size:12.5px;
+  font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;
+}
+.menu-item:hover{background:rgba(255,255,255,0.08)}
+.menu-item.danger{color:#ff6b8b}
+.menu-item.danger:hover{background:rgba(255,59,107,0.14)}
+
+.edit-box{
+  margin-top:8px;padding:10px;border-radius:14px;
+  background:rgba(9,12,19,0.75);border:1px solid var(--border);
+}
+.post-text{font-size:14px;line-height:1.48;margin-bottom:8px;white-space:pre-line}
+.post-img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;margin-top:6px}
+.post-stats{
+  display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+  padding:8px 2px;border-bottom:1px solid var(--border);margin-top:8px;gap:6px;flex-wrap:wrap;
+}
+.post-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:8px}
+.act-btn{
+  background:transparent;border:none;color:var(--muted);padding:8px 2px;
+  border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.act-btn:hover{background:rgba(255,255,255,0.06)}
+.act-btn.liked{color:var(--fb)}
+.act-btn.loved{color:var(--rose)}
+.cmt-box{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06)}
+.cmt-item{
+  background:rgba(10,13,20,0.75);border-radius:12px;
+  padding:7px 10px;font-size:12.5px;margin-bottom:6px;
+}
+
+/* Video Reels */
+.reel-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:14px;margin-bottom:12px;
+}
+.reel-video{
+  width:100%;max-height:420px;background:#05070c;
+  border-radius:16px;margin:10px 0;display:block;
+}
+.reel-placeholder{
+  width:100%;height:220px;border-radius:16px;margin:10px 0;
+  background:linear-gradient(135deg,rgba(225,48,108,0.18),rgba(0,229,255,0.14));
+  border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px;text-align:center;gap:8px;
+}
+
+/* WATA ATAW Signature Menu ☰ */
+.wa-prof-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.wa-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;text-align:center}
+.wa-stat-pill{
+  background:rgba(10,13,20,0.75);
+  border:1px solid var(--border);
+  border-radius:15px;padding:9px 6px;
+}
+.wa-stat-val{font-size:15px;font-weight:900;color:var(--accent)}
+.wa-stat-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.wa-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.wa-tile{
+  background:rgba(12,16,26,0.78);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px;
+  text-align:left;
+  color:var(--text);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:12.5px;
+  font-weight:800;
+  transition:transform .1s ease, border-color .15s ease;
+}
+.wa-tile:hover{border-color:rgba(255,208,0,0.45)}
+.wa-tile:active{transform:scale(0.98)}
+.wa-tile.active{
+  border-color:var(--accent);
+  background:rgba(255,208,0,0.12);
+}
+.wa-badge-ico{
+  width:32px;height:32px;border-radius:11px;
+  background:var(--surface-2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.wa-panel{
+  background:rgba(9,12,19,0.82);
+  border:1px solid rgba(0,229,255,0.22);
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:12px;
+  animation:fadeIn .18s ease;
+}
+.wa-menu-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.wa-row-btn{
+  width:100%;
+  background:rgba(12,16,26,0.78);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:11px 13px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  text-align:left;
+}
+.wa-row-btn:hover{background:rgba(255,255,255,0.05)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ig-tile{
+  aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  background:rgba(10,13,20,0.85);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;padding:6px;
+  font-size:11px;color:var(--muted);text-align:center;
+}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block}
+
+.chat-line{
+  background:rgba(12,16,26,0.8);border-left:3px solid var(--cyan);
+  padding:9px 12px;border-radius:12px;margin-bottom:7px;font-size:13px;
+}
+.chat-line.mine{border-left-color:var(--accent);background:rgba(255,208,0,0.09)}
+
+.avatar-sm{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;
+  background:var(--surface-2);border:1.5px solid var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:var(--accent);flex-shrink:0;
+}
+.avatar-lg{
+  width:66px;height:66px;border-radius:50%;object-fit:cover;
+  background:var(--surface-2);border:2.5px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;color:var(--accent);flex-shrink:0;
+}
+.lb-row{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(11,14,22,0.75);border:1px solid var(--border);
+  padding:10px 13px;border-radius:14px;margin-bottom:8px;font-size:13px;gap:8px;
+}
+.lb-left{display:flex;align-items:center;gap:9px;min-width:0}
+.lb-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+.view{display:none;animation:fadeIn .2s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.dock{
+  position:fixed;left:10px;right:10px;bottom:10px;z-index:30;
+  max-width:540px;margin:0 auto;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  background:rgba(15,18,28,0.92);border:1px solid var(--border);
+  border-radius:22px;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px;gap:4px;box-shadow:0 12px 30px rgba(0,0,0,0.55);
+}
+.dock button{
+  background:transparent;color:var(--muted);border:none;padding:8px 2px;
+  border-radius:16px;font-size:11px;font-weight:900;cursor:pointer;
+}
+.dock button.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#090b10;
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">WATA ATAW</div>
+  <div class="top-right">
+    <button type="button" class="search-icon-btn" id="topSearchBtn" onclick="toggleSearchBar()" title="Hitady post">🔍</button>
+    <div class="pill" id="topScore">Kaonty</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- LOGIN SCREEN -->
+  <div id="authScreen" class="card">
+    <div class="panda-banner">
+      <svg class="panda-anim" viewBox="0 0 240 165" aria-label="Panda mitondra saina malagasy">
+        <!-- Panda Ears -->
+        <circle cx="52" cy="48" r="18" fill="#171b24"/>
+        <circle cx="118" cy="48" r="18" fill="#171b24"/>
+
+        <!-- Panda Body -->
+        <ellipse cx="85" cy="118" rx="34" ry="30" fill="#f5f7fb" stroke="#171b24" stroke-width="3"/>
+        <ellipse cx="56" cy="112" rx="11" ry="16" transform="rotate(20 56 112)" fill="#171b24"/>
+        <ellipse cx="114" cy="112" rx="11" ry="16" transform="rotate(-20 114 112)" fill="#171b24"/>
+        <ellipse cx="64" cy="144" rx="13" ry="9" fill="#171b24"/>
+        <ellipse cx="106" cy="144" rx="13" ry="9" fill="#171b24"/>
+
+        <!-- Panda Head -->
+        <ellipse cx="85" cy="72" rx="40" ry="34" fill="#f5f7fb" stroke="#171b24" stroke-width="3"/>
+
+        <!-- Eye Patches -->
+        <ellipse cx="68" cy="70" rx="11" ry="13" transform="rotate(-14 68 70)" fill="#171b24"/>
+        <ellipse cx="102" cy="70" rx="11" ry="13" transform="rotate(14 102 70)" fill="#171b24"/>
+
+        <!-- Eyes & Smile -->
+        <circle cx="69" cy="68" r="4" fill="#ffffff"/>
+        <circle cx="101" cy="68" r="4" fill="#ffffff"/>
+        <ellipse cx="85" cy="80" rx="5.5" ry="4" fill="#171b24"/>
+        <path d="M78 86 Q85 92 92 86" fill="none" stroke="#171b24" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Flag Pole Held by Right Paw -->
+        <line x1="122" y1="36" x2="122" y2="152" stroke="#ffd000" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="122" cy="34" r="4.5" fill="#ffd000"/>
+
+        <!-- Malagasy Flag: White vertical band + Red top + Green bottom -->
+        <g class="flag-wave">
+          <rect x="124" y="42" width="26" height="62" fill="#ffffff"/>
+          <rect x="150" y="42" width="66" height="31" fill="#fc3d32"/>
+          <rect x="150" y="73" width="66" height="31" fill="#007e3a"/>
+          <rect x="124" y="42" width="92" height="62" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="panda-brand">WATA ATAW</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">🔑 Hiditra</button>
+      <button type="button" class="auth-tab" id="tabReg" onclick="switchAuthMode('reg')">✨ Kaonty Vaovao</button>
+    </div>
+
+    <div id="loginForm">
+      <input type="text" id="loginUser" placeholder="Anaran'ny kaonty (username)">
+      <input type="password" id="loginPass" placeholder="Teny miafina (password)">
+      <button type="button" class="btn fb" style="width:100%;" onclick="doLogin()">🚀 Hiditra</button>
+    </div>
+
+    <div id="regForm" style="display:none;">
+      <input type="text" id="regUser" placeholder="Username (tsy misy elanelana)">
+      <input type="password" id="regPass" placeholder="Teny miafina (farafahakeliny 4 litera)">
+      <button type="button" class="btn green" style="width:100%;" onclick="doRegister()">✨ Hamorona Kaonty (+30 XP)</button>
+    </div>
+
+    <p class="sub" style="margin-top:10px;">
+      Kaonty fitsapana: <strong style="color:var(--accent);">koto</strong> / teny miafina: <strong style="color:var(--accent);">1234</strong>
+    </p>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" style="display:none;">
+
+    <!-- TOP QUICK BAR: REELS & MESSAGES ON TOP -->
+    <div class="top-quick-bar">
+      <button type="button" class="quick-pill-btn reels-btn" onclick="goTab('reels')">🎬 Reels</button>
+      <button type="button" class="quick-pill-btn msg-btn" onclick="goTab('chat')">💬 Messages</button>
+    </div>
+
+    <!-- 1. FACEBOOK-LIKE FEED + STORIES 24H -->
+    <div id="v-feed" class="view active">
+      <div class="story-bar" id="storyBar"></div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:9px;flex:1;">
+            <div id="composerAvatar"></div>
+            <span class="sub" style="font-weight:700;color:var(--text);">Zarao ny vaovao (+15 XP)</span>
+          </div>
+          <button class="btn dark" id="dailyBtn" onclick="claimDaily()" style="padding:6px 10px;font-size:11px;">
+            🎁 +25 XP
+          </button>
+        </div>
+
+        <textarea id="postInput" rows="2" placeholder="Inona no ao an-tsainao anio?"></textarea>
+        <img id="postPreview" class="preview" alt="Sary post">
+
+        <div class="row" style="margin-top:4px;">
+          <label class="btn dark" style="cursor:pointer;">
+            🖼️ Sary
+            <input type="file" id="postFile" accept="image/*" hidden>
+          </label>
+          <button class="btn fb" style="flex:1;" onclick="publishPost()">📢 Hamoaka Post</button>
+        </div>
+      </div>
+
+      <div class="card search-drawer" id="searchDrawer" style="padding:10px 12px;">
+        <div class="row" style="gap:6px;">
+          <input type="text" id="feedSearchInput" placeholder="🔍 Tadiavo amin'ny teny na anarana..." oninput="renderFeed()" style="margin:0;flex:1;">
+          <button class="btn dark" onclick="clearFeedSearch()" style="padding:9px 11px;">✕</button>
+        </div>
+        <div class="filter-chips">
+          <button type="button" class="chip-btn active" id="fchip-all" onclick="setFeedFilter('all')">Rehetra</button>
+          <button type="button" class="chip-btn" id="fchip-photo" onclick="setFeedFilter('photo')">🖼️ Misy sary</button>
+          <button type="button" class="chip-btn" id="fchip-mine" onclick="setFeedFilter('mine')">👤 Post-ko</button>
+        </div>
+      </div>
+
+      <div id="feedList"></div>
+    </div>
+
+    <!-- 2. VIDEO REELS -->
+    <div id="v-reels" class="view">
+      <div class="card">
+        <div class="title">🎬 Hamoaka Video Reel (+15 XP)</div>
+        <input type="text" id="reelCaptionInp" placeholder="Lohateny na hafatra fohy ho an'ny Reel...">
+        <input type="text" id="reelUrlInp" placeholder="Rohy video (.mp4) na safidio rakitra video eto ambany">
+        <div class="row" style="margin-top:4px;">
+          <label class="btn dark" style="cursor:pointer;">
+            🎥 Rakotra Video
+            <input type="file" id="reelFileInp" accept="video/*" hidden>
+          </label>
+          <button type="button" class="btn ig" style="flex:1;" onclick="publishReel()">🚀 Alefaso ny Reel</button>
+        </div>
+        <p class="sub" id="reelFileName" style="margin-top:6px;"></p>
+      </div>
+
+      <div id="reelsList"></div>
+    </div>
+
+    <!-- 3. CHAT / MESSAGES -->
+    <div id="v-chat" class="view">
+      <div class="card">
+        <div class="title">💬 Messages Mivantana</div>
+        <select id="friendSel" onchange="renderChat()">
+          <option value="koto">koto</option>
+          <option value="soa">soa</option>
+          <option value="rindra">rindra</option>
+        </select>
+        <div id="chatBox"></div>
+        <div class="row" style="margin-top:8px;">
+          <input id="chatInput" type="text" placeholder="Soraty ny hafatra (+5 XP)..." style="margin:0;flex:1;">
+          <button class="btn fb" onclick="sendChat()">Alefa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. LEADERBOARD -->
+    <div id="v-rank" class="view">
+      <div class="card">
+        <div class="title">🏆 Top XP WATA ATAW</div>
+        <div id="lbBox"></div>
+      </div>
+    </div>
+
+    <!-- 5. MENU ☰ (WATA ATAW SIGNATURE STYLE) -->
+    <div id="v-prof" class="view">
+      <div class="card">
+        <div class="title">☰ Menu WATA ATAW</div>
+
+        <div class="wa-prof-top">
+          <div id="profAvatarWrap"></div>
+          <div style="flex:1;min-width:0;">
+            <p id="profInfo" style="font-size:15px;color:var(--accent);font-weight:900;"></p>
+            <p id="profBioText" class="sub" style="margin-top:2px;"></p>
+          </div>
+        </div>
+
+        <div class="wa-stats-row" id="waStatsRow"></div>
+
+        <div class="row" style="margin-bottom:12px;">
+          <button type="button" class="btn dark" style="flex:1;" onclick="openMenuFeature('editProfile')">✏️ Manova Profil</button>
+          <label class="btn ig" style="cursor:pointer;">
+            🖼️ Sary Profil
+            <input type="file" id="avatarFile" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <div class="wa-grid-2">
+          <button type="button" class="wa-tile" id="tile-dashboard" onclick="openMenuFeature('dashboard')">
+            <span class="wa-badge-ico">📊</span>
+            <span>Statistika XP</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-groups" onclick="openMenuFeature('groups')">
+            <span class="wa-badge-ico">👥</span>
+            <span>Vondrona</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-friends" onclick="openMenuFeature('friends')">
+            <span class="wa-badge-ico">🤝</span>
+            <span>Namana</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-market" onclick="openMenuFeature('market')">
+            <span class="wa-badge-ico">🛍️</span>
+            <span>Tsena</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-ai" onclick="openMenuFeature('ai')">
+            <span class="wa-badge-ico">✨</span>
+            <span>WATA AI</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-saved" onclick="openMenuFeature('saved')">
+            <span class="wa-badge-ico">🔖</span>
+            <span>Voatahiry</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-events" onclick="openMenuFeature('events')">
+            <span class="wa-badge-ico">🎯</span>
+            <span>Hetsika & Loka</span>
+          </button>
+          <button type="button" class="wa-tile" id="tile-gallery" onclick="openMenuFeature('gallery')">
+            <span class="wa-badge-ico">🖼️</span>
+            <span>Sary & Posts-ko</span>
+          </button>
+        </div>
+
+        <div id="menuFeatureDrawer" class="wa-panel" style="display:none;"></div>
+
+        <div class="wa-menu-stack">
+          <button type="button" class="wa-row-btn" onclick="toggleVip()">
+            <span id="vipMenuLabel">⭐ Badge Plus (WATA ATAW+)</span>
+            <span style="color:var(--accent);">Ovay</span>
+          </button>
+          <button type="button" class="wa-row-btn" onclick="toggleBottomAccordion('settings')">
+            <span>⚙️ Fandrindrana & Tahiry</span>
+            <span style="color:var(--muted);" id="chev-settings">⌄</span>
+          </button>
+          <div id="acc-settings" class="wa-panel" style="display:none;margin-bottom:0;">
+            <p class="sub" style="margin-bottom:8px;">Voatahiry eto amin'ity navigateur ity ny kaontinao, ny stories 24h, ny posts, ny reels, ary ny XP.</p>
+            <button type="button" class="btn dark" onclick="resetDemoData()">🔄 Avereno Amin'ny Voalohany</button>
+          </div>
+
+          <button type="button" class="wa-row-btn" onclick="toggleBottomAccordion('help')">
+            <span>💡 Torolalana Fampiasana</span>
+            <span style="color:var(--muted);" id="chev-help">⌄</span>
+          </button>
+          <div id="acc-help" class="wa-panel" style="display:none;margin-bottom:0;">
+            <p class="sub">
+              • Mamoaha post (+15 XP), Story 24h (+10 XP), na raiso ny +25 XP isan'andro.<br>
+              • Tsindrio ny <strong>🎬 Reels</strong> na <strong>💬 Messages</strong> eo ambony raha te handeha haingana.
+            </p>
+          </div>
+
+          <button type="button" class="wa-row-btn" onclick="addAnotherAccount()">
+            <span>➕ Kaonty Vaovao / Manova Kaonty</span>
+            <span style="color:var(--cyan);">→</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn red" style="width:100%;padding:12px;font-size:13.5px;" onclick="doLogout()">
+          🚪 Déconnecté (Hivoaka)
+        </button>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="t-feed" class="active" onclick="goTab('feed')">📰 Fil</button>
+      <button id="t-reels" onclick="goTab('reels')">🎬 Reels</button>
+      <button id="t-chat" onclick="goTab('chat')">💬 Chat</button>
+      <button id="t-rank" onclick="goTab('rank')">🏆 Top</button>
+      <button id="t-prof" onclick="goTab('prof')" title="Menu Kaonty">☰</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- STORY VIEWER / CREATOR MODAL -->
+<div class="story-modal" id="storyModal">
+  <div class="story-box" id="storyBox"></div>
+</div>
+
+<script>
+const DB_KEY="wata_ataw_reels_menu_v3";
+const STORY_TTL_MS=24*60*60*1000;
+
+const initialState={
+  sessionUser:null,
+  users:{
+    "koto":{pass:"1234",bio:"Mpikambana mavitrika WATA ATAW • Fil & Reels",avatar:"",xp:170,vip:true,streak:2,lastDay:""},
+    "soa":{pass:"1234",bio:"Mpankafy vaovao sy video Reels",avatar:"",xp:120,vip:false,streak:1,lastDay:""},
+    "rindra":{pass:"1234",bio:"Mpamorona votoaty WATA ATAW",avatar:"",xp:85,vip:false,streak:0,lastDay:""}
+  },
+  stories:[
+    {
+      id:101,
+      who:"koto",
+      song:"Bob Marley - One Love",
+      audio:"",
+      text:"Miarahaba antsika rehetra! Maharitra 24 ora ity Story ity dia manjavona ho azy.",
+      img:"",
+      createdAt:Date.now()
+    }
+  ],
+  posts:[
+    {
+      id:1,
+      who:"koto",
+      vip:true,
+      pinned:false,
+      edited:false,
+      text:"Tonga soa eto amin'ny Fil WATA ATAW! Jereo ny 🎬 Reels sy 💬 Messages eo ambony, ary tsindrio ny ☰ ho an'ny Menu.",
+      img:"",
+      time:"Vao haingana",
+      likes:["soa"],
+      loves:["rindra"],
+      shares:2,
+      comments:[{who:"soa",text:"Tsara be ity fizarana Reels ity!"}]
+    }
+  ],
+  reels:[
+    {
+      id:201,
+      who:"koto",
+      caption:"Video Reel voalohany ao amin'ny WATA ATAW — Zarao ny video fohy-nao!",
+      src:"",
+      time:"Vao haingana",
+      likes:["soa"]
+    }
+  ],
+  market:[
+    {id:1,title:"Finday Gaming Redmi Note",price:"450 000 Ar",seller:"koto",loc:"Antananarivo"},
+    {id:2,title:"Manette Bluetooth V3",price:"65 000 Ar",seller:"soa",loc:"Analakely"}
+  ],
+  groups:[
+    {id:1,name:"Mpamorona WATA ATAW MG",members:148,joined:true},
+    {id:2,name:"Mpankafy Video Reels & Mozika",members:92,joined:false}
+  ],
+  chats:{
+    "koto":["koto: Salama! Nahita ilay post vaovao ve ianao?"],
+    "soa":["soa: Miarahaba! Ahoana ny vaovao?"],
+    "rindra":["rindra: Mifaninana eo amin'ny Top isika!"]
+  }
+};
+
+let db=loadDb();
+let currentPostImg="";
+let currentStoryImg="";
+let currentStoryAudio="";
+let currentReelSrc="";
+let activeStoryPlayer=null;
+let openCommentPostId=null;
+let openMenuPostId=null;
+let editingPostId=null;
+let searchBarOpen=false;
+let activeFeedFilter="all";
+let activeMenuFeature=null;
+
+function loadDb(){
+  try{
+    const raw=localStorage.getItem(DB_KEY);
+    if(!raw)return JSON.parse(JSON.stringify(initialState));
+    const p=JSON.parse(raw);
+    return {
+      sessionUser:p.sessionUser||null,
+      users:Object.assign({},initialState.users,p.users||{}),
+      stories:Array.isArray(p.stories)?p.stories:initialState.stories.slice(),
+      posts:Array.isArray(p.posts)?p.posts:initialState.posts.slice(),
+      reels:Array.isArray(p.reels)?p.reels:initialState.reels.slice(),
+      market:Array.isArray(p.market)?p.market:initialState.market.slice(),
+      groups:Array.isArray(p.groups)?p.groups:initialState.groups.slice(),
+      chats:Object.assign({},initialState.chats,p.chats||{})
+    };
+  }catch(e){return JSON.parse(JSON.stringify(initialState));}
+}
+function saveDb(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
+function me(){return db.sessionUser?db.users[db.sessionUser]:null;}
+function todayStr(){
+  const d=new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function renderAvatarHtml(username,userObj,sizeClass){
+  const cls=sizeClass||"avatar-sm";
+  if(userObj&&userObj.avatar){
+    return '<img src="'+userObj.avatar+'" class="'+cls+'" alt="Profil">';
+  }
+  const letter=username?username.charAt(0).toUpperCase():"W";
+  return '<div class="'+cls+'">'+esc(letter)+'</div>';
+}
+
+/* Search button stays visible on entry and stays available when logged in */
+function syncSearchButton(){
+  const btn=document.getElementById("topSearchBtn");
+  if(btn){
+    btn.style.display="inline-flex";
+    btn.classList.toggle("active",searchBarOpen);
+  }
+  const drawer=document.getElementById("searchDrawer");
+  if(drawer){
+    drawer.classList.toggle("open",searchBarOpen);
+  }
+}
+
+/* Auth */
+function switchAuthMode(mode){
+  document.getElementById("tabLogin").classList.toggle("active",mode==="login");
+  document.getElementById("tabReg").classList.toggle("active",mode==="reg");
+  document.getElementById("loginForm").style.display=(mode==="login")?"block":"none";
+  document.getElementById("regForm").style.display=(mode==="reg")?"block":"none";
+}
+function doRegister(){
+  const u=document.getElementById("regUser").value.trim().toLowerCase().replace(/\s+/g,"");
+  const p=document.getElementById("regPass").value;
+  if(!u||p.length<4){alert("Ampidiro username sy teny miafina (farafahakeliny 4 litera).");return;}
+  if(db.users[u]){alert("Efa misy io username io.");return;}
+  db.users[u]={pass:p,bio:"Mpikambana vaovao WATA ATAW",avatar:"",xp:30,vip:false,streak:0,lastDay:""};
+  db.sessionUser=u;saveDb();syncScreens();
+  alert("Voasoratra ny kaontinao! Nahazo +30 XP ianao.");
+}
+function doLogin(){
+  const u=document.getElementById("loginUser").value.trim().toLowerCase();
+  const p=document.getElementById("loginPass").value;
+  if(!db.users[u]||db.users[u].pass!==p){alert("Diso ny username na teny miafina.");return;}
+  db.sessionUser=u;saveDb();syncScreens();
+}
+function doLogout(){
+  closeStoryModal();
+  openMenuPostId=null;editingPostId=null;activeMenuFeature=null;
+  db.sessionUser=null;saveDb();syncScreens();
+}
+function addAnotherAccount(){
+  closeStoryModal();
+  openMenuPostId=null;editingPostId=null;activeMenuFeature=null;
+  db.sessionUser=null;saveDb();syncScreens();
+  switchAuthMode("reg");
+}
+function resetDemoData(){
+  if(!confirm("Haverina amin'ny angona voalohany ve ny rehetra?"))return;
+  localStorage.removeItem(DB_KEY);
+  db=JSON.parse(JSON.stringify(initialState));
+  db.stories.forEach(s=>{s.createdAt=Date.now();});
+  syncScreens();
+}
+function syncScreens(){
+  const ok=!!me();
+  document.getElementById("authScreen").style.display=ok?"none":"block";
+  document.getElementById("appScreen").style.display=ok?"block":"none";
+  syncSearchButton();
+  if(ok){renderAll();}
+  else document.getElementById("topScore").textContent="Kaonty";
+}
+function addXp(n){
+  const user=me();if(!user)return;
+  user.xp=Math.max(0,user.xp+n);
+  saveDb();renderAll();
+}
+function goTab(tab){
+  openMenuPostId=null;
+  if(tab!=="reels"){
+    document.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}});
+  }
+  ["feed","reels","chat","rank","prof"].forEach(t=>{
+    document.getElementById("v-"+t).classList.toggle("active",t===tab);
+    document.getElementById("t-"+t).classList.toggle("active",t===tab);
+  });
+}
+
+/* Video Reels */
+document.getElementById("reelFileInp").addEventListener("change",function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=function(ev){
+    currentReelSrc=ev.target.result;
+    const lbl=document.getElementById("reelFileName");
+    if(lbl)lbl.textContent="🎥 Voafidy: "+f.name;
+  };
+  r.readAsDataURL(f);
+});
+function publishReel(){
+  if(!db.sessionUser)return;
+  const capEl=document.getElementById("reelCaptionInp");
+  const urlEl=document.getElementById("reelUrlInp");
+  const cap=capEl?capEl.value.trim():"";
+  const url=urlEl?urlEl.value.trim():"";
+  const src=currentReelSrc||url;
+  if(!cap&&!src)return;
+
+  if(!Array.isArray(db.reels))db.reels=[];
+  db.reels.unshift({
+    id:Date.now(),
+    who:db.sessionUser,
+    caption:cap||"Video Reel vaovao",
+    src:src,
+    time:"Vao izao",
+    likes:[]
+  });
+
+  if(capEl)capEl.value="";
+  if(urlEl)urlEl.value="";
+  currentReelSrc="";
+  const fileInp=document.getElementById("reelFileInp");
+  if(fileInp)fileInp.value="";
+  const lbl=document.getElementById("reelFileName");
+  if(lbl)lbl.textContent="";
+  addXp(15);
+}
+function toggleReelLike(id){
+  if(!db.sessionUser)return;
+  const r=(db.reels||[]).find(x=>x.id===id);
+  if(!r)return;
+  if(!Array.isArray(r.likes))r.likes=[];
+  const idx=r.likes.indexOf(db.sessionUser);
+  if(idx===-1){r.likes.push(db.sessionUser);addXp(2);}
+  else{r.likes.splice(idx,1);saveDb();renderReels();}
+}
+function deleteReel(id){
+  if(!db.sessionUser)return;
+  const r=(db.reels||[]).find(x=>x.id===id);
+  if(!r||r.who!==db.sessionUser)return;
+  if(!confirm("Hofafana ve ity Reel ity?"))return;
+  db.reels=(db.reels||[]).filter(x=>x.id!==id);
+  saveDb();renderReels();
+}
+function renderReels(){
+  const wrap=document.getElementById("reelsList");
+  if(!wrap)return;
+  const list=Array.isArray(db.reels)?db.reels:[];
+  if(!list.length){
+    wrap.innerHTML='<div class="card" style="text-align:center;"><p class="sub">Tsy mbola misy video Reel.</p></div>';
+    return;
+  }
+  wrap.innerHTML=list.map(r=>{
+    const uObj=db.users[r.who]||{avatar:""};
+    const likes=Array.isArray(r.likes)?r.likes:[];
+    const liked=likes.indexOf(db.sessionUser)!==-1;
+    const isMine=r.who===db.sessionUser;
+
+    return '<div class="reel-card">'+
+      '<div class="post-top">'+
+        '<div class="post-who">'+renderAvatarHtml(r.who,uObj,"avatar-sm")+
+          '<div>'+
+            '<div>'+esc(r.who)+'</div>'+
+            '<div class="post-meta">🎬 Reel • '+esc(r.time)+'</div>'+
+          '</div>'+
+        '</div>'+
+        (isMine?'<button type="button" class="btn red" style="padding:6px 10px;font-size:11px;" onclick="deleteReel('+r.id+')">🗑️ Fafao</button>':'')+
+      '</div>'+
+      (r.caption?'<p class="post-text" style="margin-bottom:4px;">'+esc(r.caption)+'</p>':'')+
+      (r.src
+        ?'<video class="reel-video" controls playsinline preload="metadata" src="'+esc(r.src)+'"></video>'
+        :'<div class="reel-placeholder"><strong>🎬 Video Reel Preview</strong><span class="sub">Mampidira rohy .mp4 na rakitra video rehefa mamoaka Reel vaovao.</span></div>')+
+      '<div class="row" style="margin-top:6px;">'+
+        '<button type="button" class="act-btn '+(liked?'loved':'')+'" style="padding:8px 12px;" onclick="toggleReelLike('+r.id+')">❤️ Tia ('+likes.length+')</button>'+
+        '<span class="post-meta">Fijerena video Reel</span>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+}
+
+/* Stories 24h Expiration, Sary & Hira .mp3 */
+function purgeExpiredStories(){
+  const now=Date.now();
+  const before=Array.isArray(db.stories)?db.stories:[];
+  const valid=before.filter(s=>{
+    const ts=typeof s.createdAt==="number"?s.createdAt:now;
+    return (now-ts)<STORY_TTL_MS;
+  });
+  if(valid.length!==before.length){
+    db.stories=valid;
+    saveDb();
+  }
+  return db.stories;
+}
+function formatRemaining24h(createdAt){
+  const ts=typeof createdAt==="number"?createdAt:Date.now();
+  const remMs=Math.max(0,STORY_TTL_MS-(Date.now()-ts));
+  const totalMins=Math.floor(remMs/60000);
+  const hrs=Math.floor(totalMins/60);
+  const mins=totalMins%60;
+  if(hrs>0)return hrs+"ora "+mins+"min sisa";
+  return mins+"min sisa";
+}
+function stopStoryAudio(){
+  if(activeStoryPlayer){
+    activeStoryPlayer.pause();
+    activeStoryPlayer.currentTime=0;
+    activeStoryPlayer=null;
+  }
+}
+function toggleStoryAudioBtn(){
+  if(!activeStoryPlayer)return;
+  const btn=document.getElementById("storyPlayToggle");
+  if(activeStoryPlayer.paused){
+    activeStoryPlayer.play().catch(()=>{});
+    if(btn)btn.textContent="⏸️ Ajanony";
+  }else{
+    activeStoryPlayer.pause();
+    if(btn)btn.textContent="▶️ Alefaso";
+  }
+}
+function openStoryCreator(){
+  stopStoryAudio();
+  currentStoryImg="";
+  currentStoryAudio="";
+  const modal=document.getElementById("storyModal");
+  const box=document.getElementById("storyBox");
+  box.innerHTML=
+    '<div class="row" style="margin-bottom:10px;">'+
+      '<span class="title" style="margin:0;">✨ Story 24 Ora (+10 XP)</span>'+
+      '<button type="button" class="btn dark" onclick="closeStoryModal()">✕</button>'+
+    '</div>'+
+    '<p class="sub" style="margin-bottom:8px;">Manjavona ho azy aorian\'ny 24 ora ity Story ity.</p>'+
+    '<input type="text" id="storySongInp" placeholder="🎵 Lohateny hira (ohatra: Bob Marley - One Love)">'+
+    '<textarea id="storyTextInp" rows="2" placeholder="Hafatra ao amin\'ny Story..."></textarea>'+
+    '<div class="row" style="margin-bottom:8px;">'+
+      '<label class="btn dark" style="cursor:pointer;">'+
+        '🖼️ Sary Story'+
+        '<input type="file" id="storyFileInp" accept="image/*" hidden>'+
+      '</label>'+
+      '<label class="btn cyan" style="cursor:pointer;">'+
+        '🎵 Hira (.mp3)'+
+        '<input type="file" id="storyAudioInp" accept="audio/mpeg,audio/mp3,audio/*" hidden>'+
+      '</label>'+
+    '</div>'+
+    '<p class="sub" id="storyAudioName" style="margin-bottom:6px;"></p>'+
+    '<img id="storyPrevImg" class="preview" alt="Sary story">'+
+    '<button type="button" class="btn ig" style="width:100%;margin-top:8px;" onclick="publishStory()">🚀 Alefaso ny Story (24h)</button>';
+
+  modal.classList.add("open");
+
+  const fileEl=document.getElementById("storyFileInp");
+  if(fileEl){
+    fileEl.addEventListener("change",function(e){
+      const f=e.target.files[0];if(!f)return;
+      const r=new FileReader();
+      r.onload=function(ev){
+        currentStoryImg=ev.target.result;
+        const prev=document.getElementById("storyPrevImg");
+        if(prev){prev.src=currentStoryImg;prev.style.display="block";}
+      };
+      r.readAsDataURL(f);
+    });
+  }
+
+  const audioEl=document.getElementById("storyAudioInp");
+  if(audioEl){
+    audioEl.addEventListener("change",function(e){
+      const f=e.target.files[0];if(!f)return;
+      const r=new FileReader();
+      r.onload=function(ev){
+        currentStoryAudio=ev.target.result;
+        const lbl=document.getElementById("storyAudioName");
+        if(lbl)lbl.textContent="🎵 Voafidy: "+f.name;
+      };
+      r.readAsDataURL(f);
+    });
+  }
+}
+function publishStory(){
+  if(!db.sessionUser)return;
+  const songEl=document.getElementById("storySongInp");
+  const txtEl=document.getElementById("storyTextInp");
+  const song=songEl?songEl.value.trim():"";
+  const txt=txtEl?txtEl.value.trim():"";
+  if(!txt&&!song&&!currentStoryImg&&!currentStoryAudio)return;
+
+  if(!Array.isArray(db.stories))db.stories=[];
+  db.stories.unshift({
+    id:Date.now(),
+    who:db.sessionUser,
+    song:song||(currentStoryAudio?"Hira .mp3":""),
+    audio:currentStoryAudio,
+    text:txt,
+    img:currentStoryImg,
+    createdAt:Date.now()
+  });
+  currentStoryImg="";
+  currentStoryAudio="";
+  closeStoryModal();
+  addXp(10);
+}
+function viewStory(id){
+  stopStoryAudio();
+  const stories=purgeExpiredStories();
+  const s=stories.find(x=>x.id===id);
+  if(!s){renderStories();return;}
+
+  const modal=document.getElementById("storyModal");
+  const box=document.getElementById("storyBox");
+  const isMine=s.who===db.sessionUser;
+
+  box.innerHTML=
+    '<div class="row" style="margin-bottom:8px;">'+
+      '<div><strong>@'+esc(s.who)+'</strong> <span class="post-meta">• '+esc(formatRemaining24h(s.createdAt))+'</span></div>'+
+      '<div class="row" style="gap:6px;">'+
+        (isMine?'<button type="button" class="btn red" style="padding:6px 10px;font-size:11px;" onclick="deleteStory('+s.id+')">🗑️ Fafao</button>':'')+
+        '<button type="button" class="btn dark" style="padding:6px 10px;font-size:11px;" onclick="closeStoryModal()">✕</button>'+
+      '</div>'+
+    '</div>'+
+    (s.song?'<div class="pill" style="display:inline-block;margin-bottom:8px;">🎵 '+esc(s.song)+'</div>':'')+
+    (s.audio?'<div style="margin-bottom:8px;"><button type="button" class="btn cyan" id="storyPlayToggle" onclick="toggleStoryAudioBtn()">⏸️ Ajanony</button></div>':'')+
+    (s.img?'<img src="'+s.img+'" class="story-media" alt="Story">':'')+
+    (s.text?'<p class="post-text" style="margin-top:6px;">'+esc(s.text)+'</p>':'');
+
+  modal.classList.add("open");
+
+  if(s.audio){
+    activeStoryPlayer=new Audio(s.audio);
+    activeStoryPlayer.play().catch(()=>{
+      const btn=document.getElementById("storyPlayToggle");
+      if(btn)btn.textContent="▶️ Alefaso";
+    });
+  }
+}
+function deleteStory(id){
+  stopStoryAudio();
+  db.stories=(db.stories||[]).filter(x=>x.id!==id);
+  closeStoryModal();
+  saveDb();
+  renderStories();
+}
+function closeStoryModal(){
+  stopStoryAudio();
+  const modal=document.getElementById("storyModal");
+  if(modal)modal.classList.remove("open");
+}
+function renderStories(){
+  const bar=document.getElementById("storyBar");
+  if(!bar)return;
+  const stories=purgeExpiredStories();
+
+  let html=
+    '<button type="button" class="story-item" onclick="openStoryCreator()">'+
+      '<div class="story-ring add-ring"><div class="story-inner">+</div></div>'+
+      '<span class="story-name">Story 24h</span>'+
+    '</button>';
+
+  html+=stories.map(s=>{
+    const uObj=db.users[s.who]||{avatar:""};
+    const avatarContent=s.img
+      ?'<img src="'+s.img+'" alt="Story">'
+      :(uObj.avatar
+          ?'<img src="'+uObj.avatar+'" alt="Profil">'
+          :esc((s.who||"W").charAt(0).toUpperCase()));
+    const mediaBadge=(s.audio||s.song)?' 🎵':'';
+
+    return '<button type="button" class="story-item" onclick="viewStory('+s.id+')">'+
+      '<div class="story-ring"><div class="story-inner">'+avatarContent+'</div></div>'+
+      '<span class="story-name">'+esc(s.who)+mediaBadge+'</span>'+
+    '</button>';
+  }).join("");
+
+  bar.innerHTML=html;
+}
+
+setInterval(()=>{
+  if(me())renderStories();
+},60000);
+
+/* Top Search Logo & Filter */
+function toggleSearchBar(){
+  if(me()){
+    goTab("feed");
+  }
+  searchBarOpen=!searchBarOpen;
+  syncSearchButton();
+  if(searchBarOpen){
+    const inp=document.getElementById("feedSearchInput");
+    if(inp)setTimeout(()=>inp.focus(),50);
+  }
+}
+function setFeedFilter(mode){
+  activeFeedFilter=mode;
+  ["all","photo","mine"].forEach(k=>{
+    const btn=document.getElementById("fchip-"+k);
+    if(btn)btn.classList.toggle("active",k===mode);
+  });
+  renderFeed();
+}
+function clearFeedSearch(){
+  const inp=document.getElementById("feedSearchInput");
+  if(inp)inp.value="";
+  activeFeedFilter="all";
+  ["all","photo","mine"].forEach(k=>{
+    const btn=document.getElementById("fchip-"+k);
+    if(btn)btn.classList.toggle("active",k==="all");
+  });
+  renderFeed();
+}
+
+/* Feed Posts & Three Dots Menu */
+document.getElementById("postFile").addEventListener("change",function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=function(ev){
+    currentPostImg=ev.target.result;
+    const prev=document.getElementById("postPreview");
+    prev.src=currentPostImg;prev.style.display="block";
+  };
+  r.readAsDataURL(f);
+});
+
+function publishPost(){
+  const user=me();if(!user)return;
+  const inp=document.getElementById("postInput");
+  const txt=inp.value.trim();
+  if(!txt&&!currentPostImg)return;
+
+  db.posts.unshift({
+    id:Date.now(),
+    who:db.sessionUser,
+    vip:user.vip,
+    pinned:false,
+    edited:false,
+    text:txt,
+    img:currentPostImg,
+    time:"Vao izao",
+    likes:[],
+    loves:[],
+    shares:0,
+    comments:[]
+  });
+
+  inp.value="";currentPostImg="";document.getElementById("postFile").value="";
+  const prev=document.getElementById("postPreview");prev.src="";prev.style.display="none";
+  addXp(15);
+}
+
+function togglePostMenu(id){
+  openMenuPostId=(openMenuPostId===id)?null:id;
+  renderFeed();
+}
+function startEditPost(id){
+  const p=db.posts.find(x=>x.id===id);
+  if(!p||p.who!==db.sessionUser)return;
+  openMenuPostId=null;editingPostId=id;renderFeed();
+}
+function cancelEditPost(){
+  editingPostId=null;renderFeed();
+}
+function saveEditPost(id){
+  const p=db.posts.find(x=>x.id===id);
+  if(!p||p.who!==db.sessionUser)return;
+  const ta=document.getElementById("edit-ta-"+id);
+  if(!ta)return;
+  const nextText=ta.value.trim();
+  if(!nextText&&!p.img)return;
+  p.text=nextText;p.edited=true;editingPostId=null;
+  saveDb();renderFeed();
+}
+function togglePinPost(id){
+  const p=db.posts.find(x=>x.id===id);
+  if(!p||p.who!==db.sessionUser)return;
+  p.pinned=!p.pinned;openMenuPostId=null;
+  saveDb();renderFeed();
+}
+function deletePost(id){
+  if(!db.sessionUser)return;
+  const p=db.posts.find(x=>x.id===id);
+  if(!p||p.who!==db.sessionUser)return;
+  openMenuPostId=null;
+  if(!confirm("Hofafana ve ity post ity?"))return;
+  db.posts=db.posts.filter(x=>x.id!==id);
+  if(openCommentPostId===id)openCommentPostId=null;
+  if(editingPostId===id)editingPostId=null;
+  saveDb();renderFeed();
+}
+function toggleReaction(id,type){
+  if(!db.sessionUser)return;
+  const p=db.posts.find(x=>x.id===id);if(!p)return;
+  const key=(type==="love")?"loves":"likes";
+  if(!Array.isArray(p[key]))p[key]=[];
+  const idx=p[key].indexOf(db.sessionUser);
+  if(idx===-1){p[key].push(db.sessionUser);addXp(2);}
+  else{p[key].splice(idx,1);saveDb();renderFeed();}
+}
+function sharePost(id){
+  const p=db.posts.find(x=>x.id===id);if(!p)return;
+  p.shares=(p.shares||0)+1;addXp(5);
+}
+function toggleCommentBox(id){
+  openCommentPostId=(openCommentPostId===id)?null:id;renderFeed();
+}
+function addComment(id){
+  if(!db.sessionUser)return;
+  const inp=document.getElementById("cmt-inp-"+id);
+  if(!inp)return;
+  const txt=inp.value.trim();if(!txt)return;
+  const p=db.posts.find(x=>x.id===id);if(!p)return;
+  if(!Array.isArray(p.comments))p.comments=[];
+  p.comments.push({who:db.sessionUser,text:txt});
+  openCommentPostId=id;addXp(5);
+}
+function claimDaily(){
+  const user=me();if(!user)return;
+  const t=todayStr();if(user.lastDay===t)return;
+  user.streak+=1;user.lastDay=t;user.xp+=25;
+  saveDb();renderAll();alert("Nahazo +25 XP ianao!");
+}
+
+/* Chat & WATA ATAW Menu ☰ */
+function sendChat(){
+  const who=document.getElementById("friendSel").value;
+  const inp=document.getElementById("chatInput");
+  const txt=inp.value.trim();
+  if(!txt||!db.sessionUser)return;
+  if(!db.chats[who])db.chats[who]=[];
+  db.chats[who].push(db.sessionUser+": "+txt);
+  inp.value="";addXp(5);
+}
+document.getElementById("avatarFile").addEventListener("change",function(e){
+  const user=me();const f=e.target.files[0];
+  if(!user||!f)return;
+  const r=new FileReader();
+  r.onload=function(ev){
+    user.avatar=ev.target.result;saveDb();renderAll();alert("Voatahiry ny sary profil!");
+  };
+  r.readAsDataURL(f);
+});
+function clearAvatar(){
+  const user=me();if(!user)return;
+  user.avatar="";document.getElementById("avatarFile").value="";saveDb();renderAll();
+}
+function saveBio(){
+  const user=me();if(!user)return;
+  const b=document.getElementById("bioField").value.trim();
+  if(b){user.bio=b;saveDb();renderAll();alert("Voatahiry ny bio!");}
+}
+function toggleVip(){
+  const user=me();if(!user)return;
+  user.vip=!user.vip;saveDb();renderAll();
+}
+
+function toggleBottomAccordion(which){
+  const el=document.getElementById("acc-"+which);
+  const chev=document.getElementById("chev-"+which);
+  if(!el)return;
+  const isOpen=el.style.display==="block";
+  el.style.display=isOpen?"none":"block";
+  if(chev)chev.textContent=isOpen?"⌄":"⌃";
+}
+
+function openMenuFeature(feat){
+  const drawer=document.getElementById("menuFeatureDrawer");
+  if(!drawer)return;
+  if(activeMenuFeature===feat&&drawer.style.display==="block"){
+    closeMenuFeature();
+    return;
+  }
+  activeMenuFeature=feat;
+  document.querySelectorAll(".wa-tile").forEach(el=>el.classList.remove("active"));
+  const activeTile=document.getElementById("tile-"+feat);
+  if(activeTile)activeTile.classList.add("active");
+  drawer.style.display="block";
+  renderMenuFeatureDrawer();
+  drawer.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closeMenuFeature(){
+  activeMenuFeature=null;
+  document.querySelectorAll(".wa-tile").forEach(el=>el.classList.remove("active"));
+  const drawer=document.getElementById("menuFeatureDrawer");
+  if(drawer)drawer.style.display="none";
+}
+
+function toggleGroupJoin(id){
+  const g=(db.groups||[]).find(x=>x.id===id);
+  if(!g)return;
+  g.joined=!g.joined;
+  g.members+=g.joined?1:-1;
+  saveDb();
+  renderMenuFeatureDrawer();
+}
+function addMarketItem(){
+  const titleEl=document.getElementById("mktTitleInp");
+  const priceEl=document.getElementById("mktPriceInp");
+  const title=titleEl?titleEl.value.trim():"";
+  const price=priceEl?priceEl.value.trim():"";
+  if(!title||!price||!db.sessionUser)return;
+  if(!Array.isArray(db.market))db.market=[];
+  db.market.unshift({id:Date.now(),title:title,price:price,seller:db.sessionUser,loc:"Madagascar"});
+  addXp(10);
+  renderMenuFeatureDrawer();
+}
+function askWataAi(){
+  const inp=document.getElementById("wataAiInp");
+  const out=document.getElementById("wataAiOut");
+  if(!inp||!out)return;
+  const q=inp.value.trim();
+  if(!q)return;
+  const user=me();
+  const replies=[
+    "Salama @"+db.sessionUser+"! Manana "+user.xp+" XP ianao ankehitriny. Zarao ny Reel na post vaovao mba hiakaranao haingana.",
+    "Torohevitra WATA ATAW: Mampiasà Story 24h miaraka amin'ny hira .mp3 sy sary mazava mba hahasarika namana.",
+    "Vonona foana hanampy anao amin'ny hevitra votoaty sy fandrindrana ao amin'ny WATA ATAW."
+  ];
+  out.innerHTML='<strong>✨ WATA AI:</strong> '+esc(replies[q.length%replies.length]);
+  inp.value="";
+}
+
+function renderMenuFeatureDrawer(){
+  const drawer=document.getElementById("menuFeatureDrawer");
+  const user=me();
+  if(!drawer||!user||!activeMenuFeature)return;
+
+  const myPosts=db.posts.filter(p=>p.who===db.sessionUser);
+  const myReels=(db.reels||[]).filter(r=>r.who===db.sessionUser);
+  const lv=Math.floor(user.xp/100)+1;
+  const receivedReactions=myPosts.reduce((acc,p)=>acc+(Array.isArray(p.likes)?p.likes.length:0)+(Array.isArray(p.loves)?p.loves.length:0),0);
+
+  let html="";
+  if(activeMenuFeature==="editProfile"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">✏️ Fanovana Profil</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      '<input type="text" id="bioField" value="'+esc(user.bio||"")+'" placeholder="Soraty ny bio-nao">'+
+      '<div class="row">'+
+        '<button type="button" class="btn green" onclick="saveBio()">Tehirizo Bio</button>'+
+        '<button type="button" class="btn dark" onclick="clearAvatar()">Esory Sary</button>'+
+      '</div>';
+  }else if(activeMenuFeature==="dashboard"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">📊 Statistika XP</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      '<p class="sub">Haavo: <strong>Lv.'+lv+'</strong> • Streak: <strong>'+(user.streak||0)+' andro</strong> • Reels: <strong>'+myReels.length+'</strong> • Reactions azonao: <strong>'+receivedReactions+'</strong></p>';
+  }else if(activeMenuFeature==="groups"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">👥 Vondrona WATA ATAW</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      (db.groups||[]).map(g=>
+        '<div class="lb-row" style="margin-bottom:6px;">'+
+          '<div><strong>'+esc(g.name)+'</strong><div class="lb-sub">'+g.members+' mpikambana</div></div>'+
+          '<button type="button" class="btn '+(g.joined?'dark':'cyan')+'" style="padding:6px 10px;" onclick="toggleGroupJoin('+g.id+')">'+(g.joined?'✓ Tafiditra':'+ Hiditra')+'</button>'+
+        '</div>'
+      ).join("");
+  }else if(activeMenuFeature==="friends"){
+    const others=Object.keys(db.users).filter(u=>u!==db.sessionUser);
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">🤝 Namana</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      others.map(u=>{
+        const obj=db.users[u];
+        return '<div class="lb-row" style="margin-bottom:6px;">'+
+          '<div class="lb-left">'+renderAvatarHtml(u,obj,"avatar-sm")+
+            '<div><strong>'+esc(u)+'</strong><div class="lb-sub">'+(obj.xp||0)+' XP</div></div>'+
+          '</div>'+
+          '<button type="button" class="btn cyan" style="padding:6px 10px;" onclick="document.getElementById(\'friendSel\').value=\''+esc(u)+'\';goTab(\'chat\');renderChat();">💬 Hafatra</button>'+
+        '</div>';
+      }).join("");
+  }else if(activeMenuFeature==="market"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">🛍️ Tsena WATA ATAW</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      '<div class="row" style="gap:6px;margin-bottom:8px;">'+
+        '<input type="text" id="mktTitleInp" placeholder="Anaran\'ny entana..." style="margin:0;flex:1;">'+
+        '<input type="text" id="mktPriceInp" placeholder="Vidiny (Ar)" style="margin:0;width:110px;">'+
+        '<button type="button" class="btn green" onclick="addMarketItem()">+ Amidy</button>'+
+      '</div>'+
+      (db.market||[]).map(m=>
+        '<div class="lb-row" style="margin-bottom:6px;">'+
+          '<div><strong>'+esc(m.title)+'</strong><div class="lb-sub">@'+esc(m.seller)+' • '+esc(m.loc)+'</div></div>'+
+          '<strong style="color:var(--emerald);">'+esc(m.price)+'</strong>'+
+        '</div>'
+      ).join("");
+  }else if(activeMenuFeature==="ai"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">✨ WATA AI</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      '<p class="sub" id="wataAiOut" style="margin-bottom:8px;">Manontania zavatra na mangataha hevitra post eto ambany.</p>'+
+      '<div class="row" style="gap:6px;">'+
+        '<input type="text" id="wataAiInp" placeholder="Soraty ny fanontanianao..." style="margin:0;flex:1;">'+
+        '<button type="button" class="btn cyan" onclick="askWataAi()">Alefa</button>'+
+      '</div>';
+  }else if(activeMenuFeature==="saved"){
+    const savedList=db.posts.filter(p=>{
+      const loves=Array.isArray(p.loves)?p.loves:[];
+      const likes=Array.isArray(p.likes)?p.likes:[];
+      return loves.indexOf(db.sessionUser)!==-1||likes.indexOf(db.sessionUser)!==-1;
+    });
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">🔖 Voatahiry ('+savedList.length+')</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      (savedList.length
+        ?savedList.map(p=>'<div class="cmt-item"><strong>@'+esc(p.who)+':</strong> '+esc((p.text||"Sary post").slice(0,65))+'</div>').join("")
+        :'<p class="sub">Tsy mbola misy post notiavinao na voatahiry.</p>');
+  }else if(activeMenuFeature==="events"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">🎯 Hetsika & Loka</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      '<div class="lb-row" style="margin-bottom:0;"><div><strong>Fifaninanana Video Reels</strong><div class="lb-sub">Loka +100 XP • Jereo eo amin\'ny Top</div></div><button type="button" class="btn ig" style="padding:6px 10px;" onclick="goTab(\'reels\')">Reels</button></div>';
+  }else if(activeMenuFeature==="gallery"){
+    html=
+      '<div class="row" style="margin-bottom:8px;"><span class="title" style="margin:0;">🖼️ Sary & Posts-ko</span><button type="button" class="btn dark" style="padding:4px 9px;" onclick="closeMenuFeature()">✕</button></div>'+
+      (myPosts.length
+        ?'<div class="ig-grid">'+myPosts.map(p=>p.img?'<div class="ig-tile"><img src="'+p.img+'" alt="Post"></div>':'<div class="ig-tile">'+esc((p.text||"Post").slice(0,32))+'</div>').join("")+'</div>'
+        :'<p class="sub">Tsy mbola misy post navoakanao.</p>');
+  }
+
+  drawer.innerHTML=html;
+}
+
+function renderFeed(){
+  const searchEl=document.getElementById("feedSearchInput");
+  const q=searchEl?searchEl.value.trim().toLowerCase():"";
+
+  const ordered=db.posts.slice()
+    .sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0))
+    .filter(p=>{
+      if(activeFeedFilter==="photo"&&!p.img)return false;
+      if(activeFeedFilter==="mine"&&p.who!==db.sessionUser)return false;
+      if(!q)return true;
+      const inText=(p.text||"").toLowerCase().indexOf(q)!==-1;
+      const inWho=(p.who||"").toLowerCase().indexOf(q)!==-1;
+      const inCmts=Array.isArray(p.comments)&&p.comments.some(c=>
+        (c.text||"").toLowerCase().indexOf(q)!==-1||(c.who||"").toLowerCase().indexOf(q)!==-1
+      );
+      return inText||inWho||inCmts;
+    });
+
+  if(!ordered.length){
+    document.getElementById("feedList").innerHTML=
+      '<div class="card" style="text-align:center;"><p class="sub">Tsy misy post mifanaraka amin\'ny fikarohana na sivana ankehitriny.<br><button class="btn dark" style="margin-top:10px;display:inline-block;" onclick="clearFeedSearch()">Asehoy daholo</button></p></div>';
+    return;
+  }
+
+  document.getElementById("feedList").innerHTML=ordered.map(p=>{
+    const uObj=db.users[p.who]||{avatar:""};
+    const likes=Array.isArray(p.likes)?p.likes:[];
+    const loves=Array.isArray(p.loves)?p.loves:[];
+    const cmts=Array.isArray(p.comments)?p.comments:[];
+    const isLiked=likes.indexOf(db.sessionUser)!==-1;
+    const isLoved=loves.indexOf(db.sessionUser)!==-1;
+    const isMine=p.who===db.sessionUser;
+    const isMenuOpen=openMenuPostId===p.id;
+    const isEditing=editingPostId===p.id;
+    const isCommentOpen=openCommentPostId===p.id;
+
+    return '<div class="post-card '+(p.pinned?'pinned':'')+'">'+
+      (p.pinned?'<div class="pin-tag">📌 Natao teo ambony</div>':'')+
+      '<div class="post-top">'+
+        '<div class="post-who">'+renderAvatarHtml(p.who,uObj,"avatar-sm")+
+          '<div>'+
+            '<div>'+esc(p.who)+(p.vip?' <span style="color:var(--accent);">★</span>':'')+'</div>'+
+            '<div class="post-meta">'+esc(p.time)+(p.edited?' • Voahova':'')+'</div>'+
+          '</div>'+
+        '</div>'+
+        (isMine?(
+          '<div class="menu-wrap">'+
+            '<button class="dots-btn" onclick="togglePostMenu('+p.id+')" title="Safidy">⋮</button>'+
+            (isMenuOpen?(
+              '<div class="post-menu">'+
+                '<button class="menu-item" onclick="startEditPost('+p.id+')">✏️ Manova</button>'+
+                '<button class="menu-item" onclick="togglePinPost('+p.id+')">📌 '+(p.pinned?'Esory ambony':'Apetraho ambony')+'</button>'+
+                '<button class="menu-item danger" onclick="deletePost('+p.id+')">🗑️ Mamafa</button>'+
+              '</div>'
+            ):'')+
+          '</div>'
+        ):'')+
+      '</div>'+
+      (isEditing?(
+        '<div class="edit-box">'+
+          '<textarea id="edit-ta-'+p.id+'" rows="2">'+esc(p.text||'')+'</textarea>'+
+          '<div class="row">'+
+            '<button class="btn green" onclick="saveEditPost('+p.id+')">Tehirizo</button>'+
+            '<button class="btn dark" onclick="cancelEditPost()">Aoka ihany</button>'+
+          '</div>'+
+        '</div>'
+      ):(
+        (p.text?'<div class="post-text">'+esc(p.text)+'</div>':'')
+      ))+
+      (p.img?'<img src="'+p.img+'" class="post-img" alt="Post image">':'')+
+      '<div class="post-stats">'+
+        '<span>👍 '+likes.length+' • ❤️ '+loves.length+'</span>'+
+        '<span>'+cmts.length+' Comment • '+(p.shares||0)+' Zara</span>'+
+      '</div>'+
+      '<div class="post-actions">'+
+        '<button class="act-btn '+(isLiked?'liked':'')+'" onclick="toggleReaction('+p.id+',\'like\')">👍 Tiako</button>'+
+        '<button class="act-btn '+(isLoved?'loved':'')+'" onclick="toggleReaction('+p.id+',\'love\')">❤️ Tia</button>'+
+        '<button class="act-btn" onclick="toggleCommentBox('+p.id+')">💬 Comment</button>'+
+        '<button class="act-btn" onclick="sharePost('+p.id+')">↗️ Zarao</button>'+
+      '</div>'+
+      (isCommentOpen?(
+        '<div class="cmt-box">'+
+          cmts.map(c=>'<div class="cmt-item"><strong>'+esc(c.who)+':</strong> '+esc(c.text)+'</div>').join("")+
+          '<div class="row" style="margin-top:6px;">'+
+            '<input id="cmt-inp-'+p.id+'" type="text" placeholder="Soraty ny comment (+5 XP)..." style="margin:0;flex:1;">'+
+            '<button class="btn fb" onclick="addComment('+p.id+')">Alefa</button>'+
+          '</div>'+
+        '</div>'
+      ):"")+
+    '</div>';
+  }).join("");
+}
+
+function renderChat(){
+  const who=document.getElementById("friendSel").value;
+  const list=db.chats[who]||[];
+  document.getElementById("chatBox").innerHTML=list.map(m=>
+    '<div class="chat-line '+(m.indexOf(db.sessionUser+":")===0?"mine":"")+'">'+esc(m)+'</div>'
+  ).join("");
+}
+function renderLb(){
+  const list=Object.keys(db.users).map(u=>{
+    const obj=db.users[u];
+    return {name:u,obj:obj,xp:obj.xp||0,vip:!!obj.vip};
+  }).sort((a,b)=>b.xp-a.xp);
+
+  document.getElementById("lbBox").innerHTML=list.map((u,i)=>
+    '<div class="lb-row">'+
+      '<div class="lb-left">'+
+        '<strong>#'+(i+1)+'</strong>'+
+        renderAvatarHtml(u.name,u.obj,"avatar-sm")+
+        '<div style="min-width:0;">'+
+          '<div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+esc(u.name)+(u.name===db.sessionUser?' (Ianao)':'')+(u.vip?' ★':'')+'</div>'+
+          '<div class="lb-sub">🎬 Reels & Fil</div>'+
+        '</div>'+
+      '</div>'+
+      '<strong style="color:var(--accent);white-space:nowrap;">'+u.xp+' XP</strong>'+
+    '</div>'
+  ).join("");
+}
+function renderAll(){
+  const user=me();if(!user)return;
+  const lv=Math.floor(user.xp/100)+1;
+  const myPostsCount=db.posts.filter(p=>p.who===db.sessionUser).length;
+  const receivedReactions=db.posts
+    .filter(p=>p.who===db.sessionUser)
+    .reduce((acc,p)=>acc+(Array.isArray(p.likes)?p.likes.length:0)+(Array.isArray(p.loves)?p.loves.length:0),0);
+
+  document.getElementById("topScore").textContent="👻 "+db.sessionUser+" • "+user.xp+" XP";
+  document.getElementById("dailyBtn").disabled=(user.lastDay===todayStr());
+  document.getElementById("dailyBtn").textContent=(user.lastDay===todayStr())?"✓ Efa nalaina":"🎁 +25 XP";
+  document.getElementById("composerAvatar").innerHTML=renderAvatarHtml(db.sessionUser,user,"avatar-sm");
+  document.getElementById("profAvatarWrap").innerHTML=renderAvatarHtml(db.sessionUser,user,"avatar-lg");
+  document.getElementById("profInfo").textContent="@"+db.sessionUser+(user.vip?" ★":"");
+  document.getElementById("profBioText").textContent=user.bio||"";
+  document.getElementById("vipMenuLabel").textContent=user.vip?"⭐ Badge Plus (Mavitrika ★)":"⭐ Badge Plus (WATA ATAW+)";
+
+  document.getElementById("waStatsRow").innerHTML=
+    '<div class="wa-stat-pill"><div class="wa-stat-val">'+myPostsCount+'</div><div class="wa-stat-lbl">Posts</div></div>'+
+    '<div class="wa-stat-pill"><div class="wa-stat-val">'+user.xp+'</div><div class="wa-stat-lbl">XP (Lv.'+lv+')</div></div>'+
+    '<div class="wa-stat-pill"><div class="wa-stat-val">'+receivedReactions+'</div><div class="wa-stat-lbl">Reactions</div></div>';
+
+  if(activeMenuFeature)renderMenuFeatureDrawer();
+  renderStories();
+  renderFeed();
+  renderReels();
+  renderChat();
+  renderLb();
+}
+
+syncScreens();
+</script>
+</body>
+</html>
